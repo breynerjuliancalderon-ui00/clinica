@@ -1,0 +1,20 @@
+### Pruebas de la API REST Clínica Salud Integral - JCG
+@base = http://127.0.0.1:8000
+
+### 0. Ruta principal
+GET {{base}}/
+
+### 1. Login (genera el token JWT)
+# @name login
+POST {{base}}/jcg/auth/login
+Content-Type: application/json
+
+{
+  "login": "admin",
+  "password": "admin123"
+}
+
+@token = {{login.response.body.access_token}}
+
+### 2. Acceso sin token (debe responder 403/401)
+GET {{base}}/jcg/pacientes
